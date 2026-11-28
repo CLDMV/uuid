@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /tests/entropy-sources.test.vitest.mjs
+ *	@Filename: tests/entropy-sources.test.vitest.mjs
  *	@Date: 2026-03-04T20:28:46-08:00 (1772684926)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-10-02T15:33:36-07:00 (1790980416)
+ *	@Last modified time: 2026-11-28T09:53:48-08:00 (1795888428)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

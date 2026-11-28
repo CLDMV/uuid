@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /tests/issuer-registry.test.vitest.mjs
+ *	@Filename: tests/issuer-registry.test.vitest.mjs
  *	@Date: 2026-03-04T20:29:09-08:00 (1772684949)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T12:13:45-08:00 (1793564025)
+ *	@Last modified time: 2026-11-28T09:53:49-08:00 (1795888429)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

@@ -1,7 +1,7 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /src/lib/rng-browser.mjs
+ *	@Filename: types/src/lib/rng-browser.d.mts
  *	@Date: 2026-08-17T00:00:00-08:00 (1786953600)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
@@ -12,6 +12,7 @@
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
+
 /**
  * Browser entropy source (selected via the "browser" export condition on ./rng)
  */

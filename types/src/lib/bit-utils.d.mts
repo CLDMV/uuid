@@ -1,7 +1,7 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /src/lib/bit-utils.mjs
+ *	@Filename: types/src/lib/bit-utils.d.mts
  *	@Date: 2025-12-15T20:33:49-08:00 (1765859629)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
@@ -12,6 +12,7 @@
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
+
 /**
  * Bit Manipulation Utilities
  *
