@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /tests/types/consumer.test.mjs
+ *	@Filename: tests/types/consumer.test.mjs
  *	@Date: 2026-10-03T17:37:05-07:00 (1791074225)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-21T12:52:13-08:00 (1795294333)
+ *	@Last modified time: 2026-11-28T09:53:49-08:00 (1795888429)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

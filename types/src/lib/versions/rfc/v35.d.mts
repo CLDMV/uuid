@@ -1,4 +1,19 @@
 /**
+ *
+ *	@Project: @cldmv/uuid
+ *	@Filename: types/src/lib/versions/rfc/v35.d.mts
+ *	@Date: 2025-12-30T17:00:08-08:00 (1767142808)
+ *	@Author: Nate Corcoran <CLDMV>
+ *	@Email: <Shinrai@users.noreply.github.com>
+ *	-----
+ *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
+ *	@Last modified time: 2026-11-28T09:53:51-08:00 (1795888431)
+ *	-----
+ *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
+ *
+ */
+
+/**
  * Create a version 3 (namespace with MD5) UUID
  * @param {string} name - Name to hash
  * @param {string|Uint8Array} namespace - Namespace UUID

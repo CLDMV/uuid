@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /src/lib/timestamp.mjs
+ *	@Filename: src/lib/timestamp.mjs
  *	@Date: 2026-11-21T12:52:13-08:00 (1795294333)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-21T12:52:13-08:00 (1795294333)
+ *	@Last modified time: 2026-11-28T09:53:46-08:00 (1795888426)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
