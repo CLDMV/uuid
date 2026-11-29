@@ -153,12 +153,16 @@ describe("IssuerRegistry returns frozen copies", () => {
 
 	it("import() keeps its own copy of the data it was given", () => {
 		const registry = new IssuerRegistry();
-		const data = { registry: { 5: { name: "Imported", category: "Category A", description: "i", meta: { owner: "x" } } } };
+		const data = { registry: { 5: { name: "Imported", category: "Category A", description: "i", meta: { owner: "x" }, tags: ["t1"] } } };
 		registry.import(data);
 		data.registry[5].name = "Hijacked";
 		data.registry[5].meta.owner = "y";
 		expect(registry.getIssuer(5).name).toBe("Imported");
 		expect(registry.getIssuer(5).meta.owner).toBe("x");
+		data.registry[5].tags.push("t2");
+		const { tags } = registry.getIssuer(5);
+		expect(tags).toEqual(["t1"]);
+		expect(Object.isFrozen(tags)).toBe(true);
 	});
 
 	it("UUID.getIssuerInfo returns a frozen entry", async () => {
@@ -229,6 +233,8 @@ describe("register* and reserve* keep their validation", () => {
 		const registry = new IssuerRegistry();
 		expect(() => registry.reserveFutureRFCBlock(3, 16, "inside Category A")).toThrow(/Invalid future RFC range/);
 		expect(() => registry.reserveFutureRFCBlock(1016, 16, "past the end")).toThrow(/Invalid future RFC range/);
+		expect(() => registry.reserveFutureRFCBlock(512.5, 16, "not an integer")).toThrow(/Invalid future RFC range/);
+		expect(() => registry.reserveFutureRFCBlock(512, 16.5, "not an integer")).toThrow(/Invalid future RFC range/);
 		expect(registry.getIssuer(3)).toBe(null);
 		expect(registry.reserveFutureRFCBlock(512, 16, "first block")).toBe(true);
 		expect(registry.getIssuer(527)).toMatchObject({ category: "Future RFC", reserved: true });
@@ -241,6 +247,19 @@ describe("register* and reserve* keep their validation", () => {
 		expect(registry.getStats().available.futureRFC).toBe(496);
 	});
 
+	it("import() takes back what export() wrote, Future RFC blocks included", () => {
+		const source = new IssuerRegistry();
+		source.registerCategoryA(3, "A3", "a");
+		source.registerCategoryB(300, "B300", "b");
+		source.reserveFutureRFCBlock(512, 16, "block");
+		const target = new IssuerRegistry();
+		target.import(source.export());
+		expect(target.getIssuer(3)).toMatchObject({ name: "A3", category: "Category A" });
+		expect(target.getIssuer(300)).toMatchObject({ name: "B300", category: "Category B" });
+		expect(target.getIssuer(520)).toMatchObject({ category: "Future RFC", reserved: true, blockStart: 512 });
+		expect(target.getStats()).toEqual(source.getStats());
+	});
+
 	it("import() refuses entries outside their category's range", () => {
 		const registry = new IssuerRegistry();
 		expect(() => registry.import({ registry: { 600: { name: "x", category: "Category A" } } })).toThrow(/Category A issuer ID/);
@@ -248,6 +267,7 @@ describe("register* and reserve* keep their validation", () => {
 		expect(() => registry.import({ registry: { 20: { name: "x", category: "Future RFC" } } })).toThrow(/Future RFC issuer ID/);
 		expect(() => registry.import({ registry: { 20: { name: "x", category: "Reserved" } } })).toThrow(/category/i);
 		expect(() => registry.import({ registry: { 20: null } })).toThrow(/entry/i);
+		expect(() => registry.import(null)).toThrow(/Invalid import data format/);
 		// A refused import leaves the registry as it was.
 		expect(registry.getIssuer(2).name).toBe("Example Corp");
 	});

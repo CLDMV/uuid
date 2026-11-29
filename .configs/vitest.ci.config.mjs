@@ -46,11 +46,7 @@ export default (env) => {
 				// Real source only. src/index.cjs (the CJS entry wrapper) is exercised by
 				// tests/cjs/entry.test.cjs under node --test, which Vitest doesn't measure.
 				include: ["src/**/*.mjs"],
-				exclude: [
-					"src/data/**", // static JSON data, no executable logic
-					"scripts/**",
-					"tools/**"
-				],
+				exclude: ["scripts/**", "tools/**"],
 				reporter: ["text", "html", "json-summary"],
 				reportsDirectory: "coverage"
 			}

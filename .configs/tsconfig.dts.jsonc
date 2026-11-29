@@ -26,8 +26,7 @@
 		"moduleResolution": "Bundler",
 		"target": "ES2022",
 		"skipLibCheck": true,
-		"stripInternal": true, // hides /** @internal */ if you use it
-		"resolveJsonModule": true // src/lib/issuer-registry.mjs imports data/issuers.json
+		"stripInternal": true // hides /** @internal */ if you use it
 	},
 	// Declarations come from src/ only: dist/ is a minified bundle and the package's types
 	// point at types/src/.
