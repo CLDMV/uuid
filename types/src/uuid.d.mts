@@ -300,9 +300,9 @@ export class UUID {
     /**
      * Get issuer information by ID
      * @param {number} issuerID - Issuer ID to lookup
-     * @returns {Promise<object|null>} Issuer information or null
+     * @returns {Promise<Readonly<object>|null>} Frozen copy of the issuer information, or null
      */
-    static getIssuerInfo(issuerID: number): Promise<object | null>;
+    static getIssuerInfo(issuerID: number): Promise<Readonly<object> | null>;
     /**
      * Normalize a validation input to its 16 bytes.
      * Strings and UUID instances are converted; anything else is passed through

@@ -17,17 +17,6 @@
  * Issuer Registry for managing issuer ID assignments
  */
 export class IssuerRegistry {
-    _registry: Map<any, any>;
-    /**
-     * Initialize reserved issuer IDs
-     * @private
-     */
-    private _initializeReservedIDs;
-    /**
-     * Load the issuers listed in data/issuers.json
-     * @private
-     */
-    private _loadIssuersFromFile;
     /**
      * Register a new issuer in Category A (Well-Recognized Technology Entities)
      * @param {number} issuerID - Issuer ID (2-255)
@@ -55,9 +44,9 @@ export class IssuerRegistry {
     /**
      * Get issuer information by ID
      * @param {number} issuerID - Issuer ID to lookup
-     * @returns {object|null} Issuer information or null if not found
+     * @returns {Readonly<object>|null} Frozen copy of the issuer information, or null if not found
      */
-    getIssuer(issuerID: number): object | null;
+    getIssuer(issuerID: number): Readonly<object> | null;
     /**
      * Check if an issuer ID is available for registration
      * @param {number} issuerID - Issuer ID to check
@@ -67,9 +56,9 @@ export class IssuerRegistry {
     /**
      * Get all issuers in a specific category
      * @param {string} category - Category name ('Category A', 'Category B', 'Reserved', 'Future RFC')
-     * @returns {Array} Array of issuer entries
+     * @returns {ReadonlyArray<Readonly<object>>} Frozen array of frozen issuer entries, sorted by ID
      */
-    getByCategory(category: string): any[];
+    getByCategory(category: string): ReadonlyArray<Readonly<object>>;
     /**
      * Get next available issuer ID in a category
      * @param {string} category - 'A' or 'B'
@@ -77,38 +66,19 @@ export class IssuerRegistry {
      */
     getNextAvailable(category: string): number | null;
     /**
-     * Validate issuer ID is in valid range
-     * @param {number} issuerID - Issuer ID to validate
-     * @private
-     */
-    private _validateIssuerID;
-    /**
-     * Validate issuer ID is in Category A range
-     * @param {number} issuerID - Issuer ID to validate
-     * @private
-     */
-    private _validateCategoryAID;
-    /**
-     * Validate issuer ID is in Category B range
-     * @param {number} issuerID - Issuer ID to validate
-     * @private
-     */
-    private _validateCategoryBID;
-    /**
-     * Check if issuer ID is in a reserved range
-     * @param {number} issuerID - Issuer ID to check
-     * @returns {boolean} True if in reserved range
-     * @private
-     */
-    private _isReservedRange;
-    /**
      * Export registry data for persistence
-     * @returns {object} Registry data
+     * @returns {object} Registry data (a fresh copy; changing it doesn't change the registry)
      */
     export(): object;
     /**
-     * Import registry data
-     * @param {object} data - Registry data to import
+     * Import registry data, replacing the runtime entries. Ratified entries always stay.
+     * A payload may leave ratified entries out, or carry them exactly as {@link IssuerRegistry#export}
+     * wrote them (with or without the `ratified` flag); a payload that changes one, or marks
+     * another ID ratified, is refused with an error naming the ID. Every other entry must sit in its
+     * category's range ("Category A", "Category B" or "Future RFC") and is stored with
+     * `ratified: false`. The registry keeps its own copy of the data, and an import that throws
+     * leaves the registry unchanged.
+     * @param {object} data - Registry data to import, in the shape {@link IssuerRegistry#export} returns
      */
     import(data: object): void;
     /**
@@ -116,5 +86,6 @@ export class IssuerRegistry {
      * @returns {object} Registry statistics
      */
     getStats(): object;
+    #private;
 }
 //# sourceMappingURL=issuer-registry.d.mts.map

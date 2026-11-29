@@ -19,12 +19,12 @@
  * Covers issuer registration, lookup, import/export, and stats behaviors.
  */
 
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { IssuerRegistry } from "../src/lib/issuer-registry.mjs";
 import { ISSUER_CATEGORIES } from "../src/lib/constants.mjs";
 
 describe("IssuerRegistry initialization and lookups", () => {
-	it("should initialize with reserved and file-backed issuers", () => {
+	it("should initialize with reserved and bundled issuers", () => {
 		const registry = new IssuerRegistry();
 		expect(registry.getIssuer(ISSUER_CATEGORIES.UNASSIGNED)?.name).toBe("Unassigned/Open");
 		expect(registry.getIssuer(ISSUER_CATEGORIES.DRAFTER_RESERVED)?.name).toBe("Drafter Reserved");
@@ -101,8 +101,6 @@ describe("IssuerRegistry category and reserved block behavior", () => {
 
 	it("should reserve block and reject overlapping IDs", () => {
 		const registry = new IssuerRegistry();
-		ISSUER_CATEGORIES.FUTURE_RFC_START = 512;
-		ISSUER_CATEGORIES.FUTURE_RFC_END = 1023;
 		expect(registry.reserveFutureRFCBlock(700, 16, "future range")).toBe(true);
 		expect(registry.getIssuer(700)?.category).toBe("Future RFC");
 		expect(() => registry.reserveFutureRFCBlock(708, 16, "overlap")).toThrow(/already registered/);
@@ -110,8 +108,6 @@ describe("IssuerRegistry category and reserved block behavior", () => {
 
 	it("should reject out-of-range future RFC reservations", () => {
 		const registry = new IssuerRegistry();
-		ISSUER_CATEGORIES.FUTURE_RFC_START = 512;
-		ISSUER_CATEGORIES.FUTURE_RFC_END = 1023;
 		expect(() => registry.reserveFutureRFCBlock(500, 16, "invalid range")).toThrow(/Invalid future RFC range/);
 	});
 });
@@ -130,11 +126,25 @@ describe("IssuerRegistry import, export, and stats", () => {
 		expect(() => registry.import({})).toThrow(/Invalid import data format/);
 	});
 
-	it("should import data while preserving immutable reserved IDs", () => {
+	it("should refuse an import that changes a reserved ID", () => {
+		const registry = new IssuerRegistry();
+		expect(() =>
+			registry.import({
+				registry: {
+					"0": { name: "Overwritten", category: "Reserved", description: "bad", immutable: false },
+					"4": { name: "Imported", category: "Category A", description: "imported", immutable: false, reserved: false }
+				}
+			})
+		).toThrow(/Issuer ID 0/);
+
+		expect(registry.getIssuer(0)?.name).toBe("Unassigned/Open");
+		expect(registry.getIssuer(4)).toBe(null);
+	});
+
+	it("should import data while keeping the reserved IDs it leaves out", () => {
 		const registry = new IssuerRegistry();
 		registry.import({
 			registry: {
-				"0": { name: "Overwritten", category: "Reserved", description: "bad", immutable: false },
 				"4": { name: "Imported", category: "Category A", description: "imported", immutable: false, reserved: false }
 			}
 		});
@@ -145,8 +155,6 @@ describe("IssuerRegistry import, export, and stats", () => {
 
 	it("should return stats with category counts", () => {
 		const registry = new IssuerRegistry();
-		ISSUER_CATEGORIES.FUTURE_RFC_START = 512;
-		ISSUER_CATEGORIES.FUTURE_RFC_END = 1023;
 		registry.registerCategoryA(3, "A-Org", "Category A org");
 		registry.reserveFutureRFCBlock(700, 16, "future range");
 		const stats = registry.getStats();
@@ -158,71 +166,5 @@ describe("IssuerRegistry import, export, and stats", () => {
 		expect(stats.available.categoryA).toBeGreaterThanOrEqual(0);
 		expect(stats.available.categoryB).toBeGreaterThanOrEqual(0);
 		expect(stats.available.futureRFC).toBeGreaterThanOrEqual(0);
-	});
-
-	it("should load and reserve future blocks from issuer file data", async () => {
-		vi.resetModules();
-		ISSUER_CATEGORIES.FUTURE_RFC_START = 512;
-		ISSUER_CATEGORIES.FUTURE_RFC_END = 1023;
-
-		vi.doMock("../src/data/issuers.json", () => ({
-			default: {
-				categoryA: { issuers: {} },
-				categoryB: { issuers: {} },
-				futureRFC: {
-					blocks: [{ startID: 512, count: 16, description: "preloaded block" }]
-				}
-			}
-		}));
-
-		const { IssuerRegistry: MockedIssuerRegistry } = await import("../src/lib/issuer-registry.mjs");
-		const registry = new MockedIssuerRegistry();
-		expect(registry.getIssuer(512)?.category).toBe("Future RFC");
-
-		vi.doUnmock("../src/data/issuers.json");
-		vi.resetModules();
-	});
-
-	it("should handle issuer data without categoryB and futureRFC blocks", async () => {
-		vi.resetModules();
-		vi.doMock("../src/data/issuers.json", () => ({
-			default: {
-				categoryA: {
-					issuers: {
-						"20": { name: "Only A", description: "single category" }
-					}
-				}
-			}
-		}));
-
-		const { IssuerRegistry: MockedIssuerRegistry } = await import("../src/lib/issuer-registry.mjs");
-		const registry = new MockedIssuerRegistry();
-		expect(registry.getIssuer(20)?.category).toBe("Category A");
-		expect(registry.getIssuer(256)).toBe(null);
-
-		vi.doUnmock("../src/data/issuers.json");
-		vi.resetModules();
-	});
-
-	it("should use default block description and ignore invalid future block entries", async () => {
-		vi.resetModules();
-		ISSUER_CATEGORIES.FUTURE_RFC_START = 512;
-		ISSUER_CATEGORIES.FUTURE_RFC_END = 1023;
-
-		vi.doMock("../src/data/issuers.json", () => ({
-			default: {
-				futureRFC: {
-					blocks: [{ startID: 640, count: 16 }, { startID: 700 }]
-				}
-			}
-		}));
-
-		const { IssuerRegistry: MockedIssuerRegistry } = await import("../src/lib/issuer-registry.mjs");
-		const registry = new MockedIssuerRegistry();
-		expect(registry.getIssuer(640)?.description).toBe("Reserved block");
-		expect(registry.getIssuer(700)).toBe(null);
-
-		vi.doUnmock("../src/data/issuers.json");
-		vi.resetModules();
 	});
 });

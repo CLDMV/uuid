@@ -46,13 +46,13 @@ export function timestampUnit(version: number): "s" | "ms" | null;
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /src/lib/constants.mjs
+ *	@Filename: src/lib/constants.mjs
  *	@Date: 2025-12-15T20:33:49-08:00 (1765859629)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-02T21:25:21-08:00 (1793683521)
+ *	@Last modified time: 2026-11-28T09:53:46-08:00 (1795888426)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -133,17 +133,22 @@ export const ISSUER_ID_BIT_COUNT: 10;
  * @constant {number}
  */
 export const ISSUER_ID_MASK: 1023;
-export namespace ISSUER_CATEGORIES {
-    let UNASSIGNED: number;
-    let DRAFTER_RESERVED: number;
-    let CATEGORY_A_START: number;
-    let CATEGORY_A_END: number;
-    let CATEGORY_B_START: number;
-    let CATEGORY_B_END: number;
-    let SPEC_ORIGINATOR: number;
-    let RFC_EXPANSION_START: number;
-    let RFC_EXPANSION_END: number;
-}
+/**
+ * Issuer ID Categories
+ * Defines the ranges and purposes of issuer IDs
+ * @constant {Object}
+ */
+export const ISSUER_CATEGORIES: Readonly<{
+    UNASSIGNED: 0;
+    DRAFTER_RESERVED: 1;
+    CATEGORY_A_START: 2;
+    CATEGORY_A_END: 255;
+    CATEGORY_B_START: 256;
+    CATEGORY_B_END: 511;
+    SPEC_ORIGINATOR: 404;
+    RFC_EXPANSION_START: 512;
+    RFC_EXPANSION_END: 1023;
+}>;
 /**
  * RFC 4122/9562 Standard UUID Constants
  */

@@ -129,7 +129,7 @@ export const ISSUER_ID_MASK = 0x3ff;
  * Defines the ranges and purposes of issuer IDs
  * @constant {Object}
  */
-export const ISSUER_CATEGORIES = {
+export const ISSUER_CATEGORIES = Object.freeze({
 	UNASSIGNED: 0,
 	DRAFTER_RESERVED: 1,
 	CATEGORY_A_START: 2,
@@ -139,7 +139,7 @@ export const ISSUER_CATEGORIES = {
 	SPEC_ORIGINATOR: 404,
 	RFC_EXPANSION_START: 512,
 	RFC_EXPANSION_END: 1023
-};
+});
 
 /**
  * Name of the category an issuer ID belongs to (spec section 10).
