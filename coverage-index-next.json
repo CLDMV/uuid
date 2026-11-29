@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"commit": "b07074a96b8855df5f594a31b01300895df7ad7f",
+	"commit": "f43e7fc006e464e44dd15c47a0df456e8c6d6034",
 	"files": {
 		"src/index.mjs": {},
 		"src/lib/bit-utils.mjs": {
@@ -446,79 +446,185 @@
 			]
 		},
 		"src/lib/issuer-registry.mjs": {
+			"deepCopy": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs",
+				"tests/uuid-coverage.test.vitest.mjs"
+			],
+			"deepFreeze": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs",
+				"tests/uuid-coverage.test.vitest.mjs"
+			],
+			"snapshot": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs",
+				"tests/uuid-coverage.test.vitest.mjs"
+			],
+			"sameRatifiedEntry": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs"
+			],
+			"(anonymous_4)": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs"
+			],
+			"(anonymous_5)": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs"
+			],
+			"(anonymous_6)": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs"
+			],
 			"constructor": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
-			"_initializeReservedIDs": [
+			"(anonymous_8)": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
-			"_loadIssuersFromFile": [
+			"(anonymous_9)": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs",
+				"tests/uuid-coverage.test.vitest.mjs"
+			],
+			"(anonymous_10)": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
 			"registerCategoryA": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
 			"registerCategoryB": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs",
+				"tests/uuid-coverage.test.vitest.mjs"
+			],
+			"(anonymous_13)": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
 			"reserveFutureRFCBlock": [
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs"
 			],
 			"getIssuer": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
 			"isAvailable": [
+				"tests/issuer-registry-private.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs"
 			],
 			"getByCategory": [
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs"
 			],
-			"(anonymous_9)": [
+			"(anonymous_18)": [
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs"
 			],
 			"getNextAvailable": [
 				"tests/issuer-registry.test.vitest.mjs"
 			],
-			"_validateIssuerID": [
+			"(anonymous_20)": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
-			"_validateCategoryAID": [
+			"(anonymous_21)": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
-			"_validateCategoryBID": [
+			"(anonymous_22)": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
-			"_isReservedRange": [
-				"tests/integration.test.vitest.mjs",
+			"(anonymous_23)": [
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs"
+			],
+			"(anonymous_24)": [
 				"tests/issuer-registry.test.vitest.mjs"
 			],
 			"export": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs"
 			],
 			"import": [
 				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs"
 			],
+			"(anonymous_27)": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
+				"tests/issuer-registry.test.vitest.mjs"
+			],
+			"(anonymous_28)": [
+				"tests/integration.test.vitest.mjs",
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs"
+			],
+			"(anonymous_29)": [
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs"
+			],
 			"getStats": [
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/issuer-registry-ratified.test.vitest.mjs",
 				"tests/issuer-registry.test.vitest.mjs"
 			]
 		},
@@ -1264,6 +1370,11 @@
 				"tests/uuid-details-doc.test.vitest.mjs"
 			],
 			"getRegistry": [
+				"tests/issuer-registry-private.test.vitest.mjs",
+				"tests/uuid-coverage.test.vitest.mjs"
+			],
+			"(anonymous_44)": [
+				"tests/issuer-registry-private.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
 			"registerIssuerA": [
@@ -1273,6 +1384,7 @@
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
 			"getIssuerInfo": [
+				"tests/issuer-registry-private.test.vitest.mjs",
 				"tests/uuid-coverage.test.vitest.mjs"
 			],
 			"_validationBytes": [
