@@ -53,6 +53,9 @@ function assertSameShape(required, esm) {
 		assert.ok(key in required.UUID, `UUID.${key}`);
 	}
 	assert.match(String(required.UUID.v4()), UUID_PATTERN);
+	// Two distinct values: the shim must hand back the module object untouched, not decorate one export.
+	assert.ok(!Object.hasOwn(required.UUID, "default"), "UUID must not gain a .default property");
+	assert.ok(!Object.hasOwn(required.UUID, "ISSUER_CATEGORIES"), "UUID must not gain an ISSUER_CATEGORIES property");
 }
 
 /**
