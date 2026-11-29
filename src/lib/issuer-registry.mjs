@@ -24,6 +24,10 @@
  * everything the registry returns is a frozen copy (or a fresh copy, for export() and
  * getStats()). Entries only change through registerCategoryA, registerCategoryB,
  * reserveFutureRFCBlock and import, which validate what they store.
+ *
+ * Ratified entries are the ones that ship with the package: the reserved IDs (0, 1 and 404)
+ * and the bundled Category A and B issuers. They carry `ratified: true`, and nothing can
+ * change, replace or remove them. Entries added at runtime carry `ratified: false`.
  */
 
 import { ISSUER_CATEGORIES, ISSUER_ID_MASK } from "./constants.mjs";
@@ -72,6 +76,27 @@ function snapshot(value) {
 }
 
 /**
+ * Whether an imported entry matches a ratified one: the same fields with the same values,
+ * apart from the `ratified` flag itself (exports made before the flag existed don't carry it).
+ * Ratified entries only hold primitive values, so a field compares with ===.
+ * @param {object} ratified - The ratified entry
+ * @param {object} candidate - The imported entry
+ * @returns {boolean} True if they match
+ */
+function sameRatifiedEntry(ratified, candidate) {
+	const keys = (entry) =>
+		Object.keys(entry)
+			.filter((key) => key !== "ratified")
+			.sort();
+	const ratifiedKeys = keys(ratified);
+	const candidateKeys = keys(candidate);
+	return (
+		ratifiedKeys.length === candidateKeys.length &&
+		ratifiedKeys.every((key, i) => key === candidateKeys[i] && ratified[key] === candidate[key])
+	);
+}
+
+/**
  * The issuers registered with the specification.
  * Future RFC blocks aren't listed here: they're reserved at runtime through
  * {@link IssuerRegistry#reserveFutureRFCBlock}. The reserved IDs (0, 1 and 404) are added by the
@@ -106,16 +131,30 @@ const ISSUER_DATA = deepFreeze({
 });
 
 /**
- * The reserved, immutable issuer IDs and their entries.
+ * The reserved, immutable issuer IDs and their entries. They're ratified.
  */
 const RESERVED_ENTRIES = deepFreeze([
 	[
 		ISSUER_CATEGORIES.UNASSIGNED,
-		{ name: "Unassigned/Open", category: "Reserved", description: "Open for all use, unreserved", immutable: true, reserved: true }
+		{
+			name: "Unassigned/Open",
+			category: "Reserved",
+			description: "Open for all use, unreserved",
+			immutable: true,
+			reserved: true,
+			ratified: true
+		}
 	],
 	[
 		ISSUER_CATEGORIES.DRAFTER_RESERVED,
-		{ name: "Drafter Reserved", category: "Reserved", description: "Reserved for specification drafter", immutable: true, reserved: true }
+		{
+			name: "Drafter Reserved",
+			category: "Reserved",
+			description: "Reserved for specification drafter",
+			immutable: true,
+			reserved: true,
+			ratified: true
+		}
 	],
 	[
 		ISSUER_CATEGORIES.SPEC_ORIGINATOR,
@@ -124,7 +163,8 @@ const RESERVED_ENTRIES = deepFreeze([
 			category: "Reserved",
 			description: "Reserved by specification originator",
 			immutable: true,
-			reserved: true
+			reserved: true,
+			ratified: true
 		}
 	]
 ]);
@@ -137,22 +177,16 @@ class IssuerRegistry {
 	#registry = new Map();
 
 	constructor() {
-		this.#initializeReservedIDs(this.#registry);
-		this.#loadBundledIssuers();
+		this.#addRatifiedEntries(this.#registry);
 	}
 
 	/**
-	 * Add the reserved issuer IDs to a registry map
+	 * Add the ratified entries to a registry map: the reserved IDs and the bundled Category A
+	 * and Category B issuers.
 	 * @param {Map<number, object>} registry - Map to fill
 	 */
-	#initializeReservedIDs(registry) {
+	#addRatifiedEntries(registry) {
 		for (const [id, entry] of RESERVED_ENTRIES) registry.set(id, entry);
-	}
-
-	/**
-	 * Load the bundled Category A and Category B issuers
-	 */
-	#loadBundledIssuers() {
 		const categories = [
 			["Category A", ISSUER_DATA.categoryA.issuers, (id) => this.#validateCategoryAID(id)],
 			["Category B", ISSUER_DATA.categoryB.issuers, (id) => this.#validateCategoryBID(id)]
@@ -161,7 +195,7 @@ class IssuerRegistry {
 			for (const [idStr, info] of Object.entries(issuers)) {
 				const id = parseInt(idStr, 10);
 				validate(id);
-				this.#registry.set(id, snapshot({ ...info, category, immutable: false, reserved: false }));
+				registry.set(id, snapshot({ ...info, category, immutable: false, reserved: false, ratified: true }));
 			}
 		}
 	}
@@ -211,6 +245,7 @@ class IssuerRegistry {
 				description,
 				immutable: false,
 				reserved: false,
+				ratified: false,
 				registeredAt: new Date()
 			})
 		);
@@ -257,6 +292,7 @@ class IssuerRegistry {
 					description,
 					immutable: false,
 					reserved: true,
+					ratified: false,
 					blockStart: startID,
 					blockSize: count,
 					reservedAt
@@ -410,10 +446,13 @@ class IssuerRegistry {
 	}
 
 	/**
-	 * Import registry data, replacing every entry except the reserved IDs.
-	 * Each entry must sit in its category's range ("Category A", "Category B" or "Future RFC");
-	 * entries for the reserved IDs are skipped. The registry keeps its own copy of the data, and
-	 * an import that throws leaves the registry unchanged.
+	 * Import registry data, replacing the runtime entries. Ratified entries always stay.
+	 * A payload may leave ratified entries out, or carry them exactly as {@link IssuerRegistry#export}
+	 * wrote them (with or without the `ratified` flag); a payload that changes one, or marks
+	 * another ID ratified, is refused with an error naming the ID. Every other entry must sit in its
+	 * category's range ("Category A", "Category B" or "Future RFC") and is stored with
+	 * `ratified: false`. The registry keeps its own copy of the data, and an import that throws
+	 * leaves the registry unchanged.
 	 * @param {object} data - Registry data to import, in the shape {@link IssuerRegistry#export} returns
 	 */
 	import(data) {
@@ -428,22 +467,30 @@ class IssuerRegistry {
 		};
 
 		const next = new Map();
-		this.#initializeReservedIDs(next);
+		this.#addRatifiedEntries(next);
 
 		for (const [id, info] of Object.entries(data.registry)) {
 			const issuerID = Number(id);
 			this.#validateIssuerID(issuerID);
-			// Don't overwrite immutable reserved IDs
-			if (this.#isReservedRange(issuerID)) continue;
 			if (info === null || typeof info !== "object") {
 				throw new Error(`Invalid registry entry for issuer ID ${issuerID}`);
+			}
+			const ratified = next.get(issuerID);
+			if (ratified) {
+				if (!sameRatifiedEntry(ratified, info)) {
+					throw new Error(`Issuer ID ${issuerID} is ratified and can't be changed by import()`);
+				}
+				continue;
+			}
+			if (info.ratified === true) {
+				throw new Error(`Issuer ID ${issuerID} isn't ratified; import() can't mark it ratified`);
 			}
 			const validate = Object.prototype.hasOwnProperty.call(validators, info.category) ? validators[info.category] : null;
 			if (!validate) {
 				throw new Error(`Invalid category for issuer ID ${issuerID}: ${info.category}`);
 			}
 			validate(issuerID);
-			next.set(issuerID, snapshot(info));
+			next.set(issuerID, snapshot({ ...info, ratified: false }));
 		}
 
 		this.#registry = next;
@@ -460,6 +507,7 @@ class IssuerRegistry {
 			categoryB: 0,
 			reserved: 0,
 			futureRFC: 0,
+			ratified: 0,
 			available: {
 				categoryA: 0,
 				categoryB: 0,
@@ -469,6 +517,7 @@ class IssuerRegistry {
 
 		// Count registered issuers
 		for (const info of this.#registry.values()) {
+			if (info.ratified) stats.ratified++;
 			switch (info.category) {
 				case "Category A":
 					stats.categoryA++;

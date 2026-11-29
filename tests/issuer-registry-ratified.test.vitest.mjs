@@ -136,6 +136,10 @@ describe("import() and ratified entries", () => {
 			registry.import({ registry: { 256: { name: "Replacement", category: "Category B", description: "r", ratified: false } } })
 		).toThrow(/Issuer ID 256\b.*ratified/);
 		expect(() => registry.import({ registry: { 2: { name: "Example Corp", category: "Category A" } } })).toThrow(/Issuer ID 2\b.*ratified/);
+		const renamed = { ...registry.export().registry[2] };
+		renamed.homepage = renamed.website;
+		delete renamed.website;
+		expect(() => registry.import({ registry: { 2: renamed } })).toThrow(/Issuer ID 2\b.*ratified/);
 		expect(registry.export().registry).toEqual(before);
 	});
 

@@ -71,10 +71,13 @@ export class IssuerRegistry {
      */
     export(): object;
     /**
-     * Import registry data, replacing every entry except the reserved IDs.
-     * Each entry must sit in its category's range ("Category A", "Category B" or "Future RFC");
-     * entries for the reserved IDs are skipped. The registry keeps its own copy of the data, and
-     * an import that throws leaves the registry unchanged.
+     * Import registry data, replacing the runtime entries. Ratified entries always stay.
+     * A payload may leave ratified entries out, or carry them exactly as {@link IssuerRegistry#export}
+     * wrote them (with or without the `ratified` flag); a payload that changes one, or marks
+     * another ID ratified, is refused with an error naming the ID. Every other entry must sit in its
+     * category's range ("Category A", "Category B" or "Future RFC") and is stored with
+     * `ratified: false`. The registry keeps its own copy of the data, and an import that throws
+     * leaves the registry unchanged.
      * @param {object} data - Registry data to import, in the shape {@link IssuerRegistry#export} returns
      */
     import(data: object): void;
