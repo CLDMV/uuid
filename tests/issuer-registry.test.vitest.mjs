@@ -126,11 +126,25 @@ describe("IssuerRegistry import, export, and stats", () => {
 		expect(() => registry.import({})).toThrow(/Invalid import data format/);
 	});
 
-	it("should import data while preserving immutable reserved IDs", () => {
+	it("should refuse an import that changes a reserved ID", () => {
+		const registry = new IssuerRegistry();
+		expect(() =>
+			registry.import({
+				registry: {
+					"0": { name: "Overwritten", category: "Reserved", description: "bad", immutable: false },
+					"4": { name: "Imported", category: "Category A", description: "imported", immutable: false, reserved: false }
+				}
+			})
+		).toThrow(/Issuer ID 0/);
+
+		expect(registry.getIssuer(0)?.name).toBe("Unassigned/Open");
+		expect(registry.getIssuer(4)).toBe(null);
+	});
+
+	it("should import data while keeping the reserved IDs it leaves out", () => {
 		const registry = new IssuerRegistry();
 		registry.import({
 			registry: {
-				"0": { name: "Overwritten", category: "Reserved", description: "bad", immutable: false },
 				"4": { name: "Imported", category: "Category A", description: "imported", immutable: false, reserved: false }
 			}
 		});
