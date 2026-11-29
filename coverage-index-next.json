@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"commit": "40fd1bff562bc63c1a5fb00c3ec64f73ed574e7c",
+	"commit": "d97d676da08a27408c514979f74fec65aa3a81c6",
 	"files": {
 		"src/index.mjs": {},
 		"src/lib/bit-utils.mjs": {
