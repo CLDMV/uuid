@@ -17,7 +17,9 @@ The custom variants (`TA`, `TB`, `IA`) live in the variant `111` namespace, so t
 ### Latest: v3.0.0 (November 2026)
 
 - **Breaking: `require("@cldmv/uuid")` returns the module object**: the CommonJS entry is now the generic shim, so `require()` gives the same exports as `import`, `{ default, UUID, uuid, ISSUER_CATEGORIES }`, not the `UUID` class. Use `const { UUID } = require("@cldmv/uuid")`, and call statics on it (`UUID.v4()`, `UUID.NIL`). `.UUID`, `.uuid` and destructuring keep working; ESM `import` is unchanged ([#141](https://github.com/CLDMV/uuid/pull/141), fixes [#140](https://github.com/CLDMV/uuid/issues/140)).
+- **Breaking: `@cldmv/uuid/main` is removed**: the deprecated alias is gone; import `@cldmv/uuid`, which exports the same objects ([#154](https://github.com/CLDMV/uuid/pull/154)).
 - **The issuer registry is private**: its data and entries are no longer reachable from outside, everything it returns is a frozen copy, and the reserved and bundled Category A and B entries are ratified and can't be changed ([#148](https://github.com/CLDMV/uuid/pull/148)).
+- **One file per module**: `dist/` mirrors `src/` instead of shipping a tsup bundle per subpath, so shared code loads once; the exports are unchanged ([#152](https://github.com/CLDMV/uuid/pull/152), fixes [#138](https://github.com/CLDMV/uuid/issues/138)).
 - `ci.yml` cancels superseded runs on `next` and `hotfixes` ([#142](https://github.com/CLDMV/uuid/pull/142), fixes [#139](https://github.com/CLDMV/uuid/issues/139)).
 - [View full v3.0.0 Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v3/v3.0.0.md)
 
@@ -839,7 +841,7 @@ UUID.X500; // X.500 DN namespace
 
 ### Entropy helpers (`@cldmv/uuid/entropy`)
 
-`EntropySource` is a set of static helpers for sizing and checking the randomness behind ids. It lives on its own subpath, so it stays out of the main bundle. It works on `Uint8Array` (Node `Buffer`s work as inputs) and runs in browsers: bytes come from `@cldmv/uuid/rng` and SHA-256 from `@cldmv/uuid/hash`, both of which have browser variants.
+`EntropySource` is a set of static helpers for sizing and checking the randomness behind ids. It lives on its own subpath, so importing the package root does not load it. It works on `Uint8Array` (Node `Buffer`s work as inputs) and runs in browsers: bytes come from `@cldmv/uuid/rng` and SHA-256 from `@cldmv/uuid/hash`, both of which have browser variants.
 
 ```javascript
 import { EntropySource } from "@cldmv/uuid/entropy";
