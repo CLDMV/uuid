@@ -127,15 +127,35 @@ test("without the condition the package resolves to dist/", () => {
 	assert.ok(rng.endsWith("/dist/lib/rng.mjs"), rng);
 });
 
-test("dist/index.mjs keeps the rng/bytes/hash subpaths external and inlines the issuer data", () => {
-	const bundle = fs.readFileSync(path.join(repoRoot, "dist/index.mjs"), "utf8");
+test("dist/ mirrors src/ one file per module and keeps the rng/bytes/hash subpaths as package imports", () => {
+	const src = path.join(repoRoot, "src");
+	const dist = path.join(repoRoot, "dist");
+	const modules = fs
+		.readdirSync(src, { recursive: true })
+		.map(String)
+		.filter((file) => file.endsWith(".mjs"));
+	for (const file of modules) assert.ok(fs.existsSync(path.join(dist, file)), `dist/${file} is missing`);
+	const built = fs
+		.readdirSync(dist, { recursive: true })
+		.map(String)
+		.filter((file) => file.endsWith(".mjs"));
+	assert.deepEqual(built.sort(), modules.sort());
+	const read = (file) => fs.readFileSync(path.join(dist, file), "utf8");
+	// Nothing is bundled: the entry only re-exports ./uuid.mjs, and only uuid.mjs defines the UUID
+	// class (keepNames writes its name as a `,"UUID")` call next to the class).
+	assert.match(read("index.mjs"), /from\s*["']\.\/uuid\.mjs["']/);
+	assert.deepEqual(
+		built.filter((file) => /,"UUID"\)/.test(read(file))),
+		["uuid.mjs"]
+	);
 	// Kept as package imports, so a browser bundler still picks the "browser" variants.
-	for (const subpath of ["rng", "bytes", "hash"]) assert.match(bundle, new RegExp(`["']@cldmv/uuid/${subpath}["']`), subpath);
-	assert.doesNotMatch(bundle, /issuers\.json/);
-	assert.match(bundle, /Example Corp/);
-	for (const file of ["rng", "rng-browser", "bytes", "bytes-browser", "hash", "hash-browser"]) {
-		assert.ok(fs.existsSync(path.join(repoRoot, "dist/lib", `${file}.mjs`)), `dist/lib/${file}.mjs is missing`);
-	}
+	const uuid = read("uuid.mjs");
+	for (const subpath of ["rng", "bytes"]) assert.match(uuid, new RegExp(`["']@cldmv/uuid/${subpath}["']`), subpath);
+	assert.match(read("lib/versions/rfc/v35.mjs"), /["']@cldmv\/uuid\/hash["']/);
+	// The issuer data is inlined in the registry, not imported from a JSON file.
+	assert.doesNotMatch(read("lib/issuer-registry.mjs"), /issuers\.json/);
+	assert.match(read("lib/issuer-registry.mjs"), /Example Corp/);
+	assert.equal(read("index.cjs"), fs.readFileSync(path.join(src, "index.cjs"), "utf8"));
 });
 
 test("dist/main.mjs re-exports dist/index.mjs instead of carrying a second bundle", () => {

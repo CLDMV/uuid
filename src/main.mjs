@@ -7,7 +7,7 @@
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-28T09:53:47-08:00 (1795888427)
+ *	@Last modified time: 2026-11-29T22:09:15-08:00 (1796018955)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -20,8 +20,8 @@
  * the alias is imported; `node --no-deprecation` silences it and the code lets consumers
  * filter it.
  *
- * tsup builds this as its own entry with ./index.mjs external, so dist/main.mjs imports
- * dist/index.mjs instead of carrying a second copy of the library.
+ * The build minifies it to dist/main.mjs, which imports dist/index.mjs instead of carrying a
+ * second copy of the library.
  *
  * @module @cldmv/uuid/main
  * @deprecated Import "@cldmv/uuid" instead.

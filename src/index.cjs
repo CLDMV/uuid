@@ -7,7 +7,7 @@
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-28T09:53:45-08:00 (1795888425)
+ *	@Last modified time: 2026-11-29T22:09:13-08:00 (1796018953)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -20,8 +20,8 @@
  * because the ESM entry exports two distinct values (the UUID class and ISSUER_CATEGORIES). Destructure what you need:
  * `const { UUID } = require("@cldmv/uuid")`.
  *
- * tsup.config.mjs copies this file verbatim to dist/index.cjs, so it never passes through esbuild. Its
- * `require("./index.mjs")` resolves to src/index.mjs in a checkout and to the bundle in dist/.
+ * scripts/build.mjs copies this file verbatim to dist/index.cjs, so it never passes through esbuild. Its
+ * `require("./index.mjs")` resolves to src/index.mjs in a checkout and to the built entry in dist/.
  *
  * @module @cldmv/uuid
  */
