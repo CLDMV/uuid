@@ -1222,7 +1222,7 @@ Timestamp Information:
 
 ### Source layout
 
-The code lives in `src/`. `npm run build` bundles it with tsup into `dist/`, which is what the package publishes (`dist/` is gitignored and rebuilt by `prepack`):
+The code lives in `src/`. `npm run build` (`scripts/build.mjs`) minifies each file in `src/` on its own into the same path under `dist/`, with nothing bundled, and that is what the package publishes (`dist/` is gitignored and rebuilt by `prepack`):
 
 - `src/index.mjs` → `dist/index.mjs`: the ESM entry.
 - `src/index.cjs` → `dist/index.cjs`: the CommonJS entry, copied verbatim. It `require()`s the sibling `index.mjs`.
