@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"commit": "d9d88563b0ca137e9b97c0bf506d933798ee14c1",
+	"commit": "4d11ebb79501a33bda5d5d0f4cb7020be1bc2c2a",
 	"files": {
 		"src/index.mjs": {},
 		"src/lib/bit-utils.mjs": {
@@ -973,7 +973,6 @@
 				"tests/timestamp-range.test.vitest.mjs"
 			]
 		},
-		"src/main.mjs": {},
 		"src/uuid.mjs": {
 			"constructor": [
 				"tests/collision.test.vitest.mjs",
