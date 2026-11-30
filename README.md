@@ -67,7 +67,6 @@ The specification is designed for formal RFC submission and includes comprehensi
 - **Node.js**: >=16.12.0 for `import` (the package's `engines.node` floor). Any modern browser bundler works too, through the `browser` export condition.
 - **CommonJS (`require()`)**: needs Node.js ^20.19.0 or >=22.13.0. `dist/index.cjs` is a few lines that load the ESM build through Node's synchronous `require(esm)`, so `require()` returns the same exports as `import`, as the module object (`{ default, UUID, uuid, ISSUER_CATEGORIES }`). Node.js versions without `require(esm)` get a clear `ERR_REQUIRE_ESM` error; on those, load the package with `import()` instead.
 - **Development**: developing this package needs Node.js 22.22.0 or later (`devEngines`).
-- **`@cldmv/uuid/main`** is a deprecated alias of the package root. It exports the same objects and prints a one-time `DeprecationWarning` (code `CLDMV_UUID_MAIN`); import `@cldmv/uuid` instead. It will be removed in the next major version.
 
 ### Install
 
@@ -1226,7 +1225,6 @@ The code lives in `src/`. `npm run build` (`scripts/build.mjs`) minifies each fi
 
 - `src/index.mjs` → `dist/index.mjs`: the ESM entry.
 - `src/index.cjs` → `dist/index.cjs`: the CommonJS entry, copied verbatim. It `require()`s the sibling `index.mjs`.
-- `src/main.mjs` → `dist/main.mjs`: the deprecated `./main` alias, which imports `./index.mjs`.
 - `src/lib/{rng,bytes,hash}{,-browser}.mjs` → `dist/lib/`: the `./rng`, `./bytes` and `./hash` subpaths.
 - `src/lib/entropy-sources.mjs` → `dist/lib/entropy-sources.mjs`: the `./entropy` subpath, one file for Node and browsers.
 

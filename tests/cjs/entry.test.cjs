@@ -158,24 +158,9 @@ test("dist/ mirrors src/ one file per module and keeps the rng/bytes/hash subpat
 	assert.equal(read("index.cjs"), fs.readFileSync(path.join(src, "index.cjs"), "utf8"));
 });
 
-test("dist/main.mjs re-exports dist/index.mjs instead of carrying a second bundle", () => {
-	const alias = fs.readFileSync(path.join(repoRoot, "dist/main.mjs"), "utf8");
-	assert.match(alias, /from\s*["']\.\/index\.mjs["']/);
-	assert.doesNotMatch(alias, /class \w+\{static\{/);
-	assert.ok(alias.length < 1024, `dist/main.mjs is ${alias.length} bytes`);
-});
-
-test("the deprecated ./main alias warns once and exports the root's objects (dist)", () => {
-	// dist/ is loaded by path, so no condition is needed.
-	const ok = runModule(
-		[],
-		`const a = await import("./dist/main.mjs"); await import("./dist/main.mjs");
-		const root = await import("./dist/index.mjs");
-		if (a.UUID !== root.UUID || a.default !== root.default || a.uuid !== root.uuid || a.ISSUER_CATEGORIES !== root.ISSUER_CATEGORIES) process.exit(2);
-		console.log(JSON.stringify(Object.keys(a).sort()));`
-	);
-	assert.equal(ok.status, 0, ok.stderr);
-	assert.deepEqual(JSON.parse(ok.stdout), ESM_KEYS);
-	assert.equal(ok.stderr.match(/CLDMV_UUID_MAIN/g)?.length, 1, ok.stderr);
-	assert.match(ok.stderr, /DeprecationWarning: "@cldmv\/uuid\/main" is deprecated; import "@cldmv\/uuid" instead\./);
+test("the ./main alias is gone", () => {
+	assert.ok(!fs.existsSync(path.join(repoRoot, "dist/main.mjs")), "dist/main.mjs should not be built");
+	const res = runModule([], `await import("@cldmv/uuid/main");`);
+	assert.notEqual(res.status, 0);
+	assert.match(res.stderr, /ERR_PACKAGE_PATH_NOT_EXPORTED/);
 });
