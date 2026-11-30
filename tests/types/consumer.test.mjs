@@ -185,21 +185,6 @@ export {
 `
 	);
 
-	// The deprecated ./main alias keeps its types: the same exports as the package root.
-	writeFileSync(
-		path.join(consumerDir, "alias.mts"),
-		`import MainDefault, { UUID as MainUUID, uuid as mainUuid, ISSUER_CATEGORIES as MAIN_CATEGORIES } from "@cldmv/uuid/main";
-import { UUID } from "@cldmv/uuid";
-
-const sameDefault: typeof UUID = MainDefault;
-const sameMain: typeof UUID = MainUUID;
-const sameMainLower: typeof UUID = mainUuid;
-const category: number = MAIN_CATEGORIES.UNASSIGNED;
-
-export { sameDefault, sameMain, sameMainLower, category };
-`
-	);
-
 	writeFileSync(
 		path.join(consumerDir, "subpaths.mts"),
 		`import { randomBytes } from "@cldmv/uuid/rng";
@@ -305,15 +290,15 @@ after(() => {
 /** Compiler options for a bundler-resolution (browser/bundler) consumer. */
 const bundler = { module: "esnext", moduleResolution: "bundler" };
 
-test("the main entry and ./main type-check under nodenext with @types/node", () => {
-	const { status, output } = compile("main", ["main.mts", "alias.mts"], ["node"]);
+test("the main entry type-checks under nodenext with @types/node", () => {
+	const { status, output } = compile("main", ["main.mts"], ["node"]);
 	assert.equal(status, 0, output);
 });
 
-test("the main entry and ./main type-check under bundler resolution without @types/node", () => {
+test("the main entry type-checks under bundler resolution without @types/node", () => {
 	// types: [] keeps @types/node out, so this also shows the default (non-Node) declarations
 	// do not depend on Node-only globals such as Buffer (the package also runs in browsers).
-	const { status, output } = compile("main-bundler", ["main.mts", "alias.mts"], [], bundler);
+	const { status, output } = compile("main-bundler", ["main.mts"], [], bundler);
 	assert.equal(status, 0, output);
 });
 
@@ -376,7 +361,7 @@ test("the browser variants of ./rng, ./bytes and ./hash, and ./entropy, type-che
 });
 
 test("a wrong assignment from UUID.v4() fails to compile", () => {
-	// If UUID were `any` (no types condition on ./main), this would compile.
+	// If UUID were `any` (no types condition on the package root), this would compile.
 	const { status, output } = compile("wrong", ["wrong.mts"], []);
 	assert.notEqual(status, 0, "expected tsc to reject assigning UUID.v4() to a number");
 	assert.match(output, /wrong\.mts\(3,7\): error TS2322: Type 'string' is not assignable to type 'number'\./);
