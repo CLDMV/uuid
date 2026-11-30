@@ -1,33 +1,27 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /src/index.cjs
+ *	@Filename: src/index.cjs
  *	@Date: 2025-12-15T16:18:10-08:00 (1765844290)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T16:27:17-08:00 (1793579237)
+ *	@Last modified time: 2026-11-29T22:09:13-08:00 (1796018953)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
 /**
- * CommonJS entry point — a thin, synchronous wrapper around the sibling ESM entry.
+ * CommonJS entry point: a thin, synchronous wrapper around the sibling ESM entry.
  *
- * Node's `require()` loads an ES module synchronously (require(esm)) as long as its module
- * graph has no top-level await, so this file re-exports ./index.mjs instead of the build
- * producing a second, CommonJS copy of the library. It maps the ESM namespace to the
- * historical CommonJS shape: the UUID class itself, with UUID, uuid and ISSUER_CATEGORIES
- * as properties.
+ * `require("@cldmv/uuid")` returns the module object, `{ __esModule, default: UUID, UUID, uuid, ISSUER_CATEGORIES }`,
+ * because the ESM entry exports two distinct values (the UUID class and ISSUER_CATEGORIES). Destructure what you need:
+ * `const { UUID } = require("@cldmv/uuid")`.
  *
- * Node.js versions without require(esm) would fail with a bare ERR_REQUIRE_ESM, so the
- * check below fails early with a message that says what to do instead.
- *
- * tsup.config.mjs copies this file verbatim to dist/index.cjs, so it never passes through
- * esbuild. Its `require("./index.mjs")` resolves to src/index.mjs in a checkout and to the
- * bundle in dist/.
+ * scripts/build.mjs copies this file verbatim to dist/index.cjs, so it never passes through esbuild. Its
+ * `require("./index.mjs")` resolves to src/index.mjs in a checkout and to the built entry in dist/.
  *
  * @module @cldmv/uuid
  */
@@ -41,10 +35,21 @@ if (!process.features?.require_module) {
 	throw error;
 }
 
-const { UUID, uuid, ISSUER_CATEGORIES } = require("./index.mjs");
-
-// Export UUID as default
-module.exports = UUID;
-module.exports.UUID = UUID;
-module.exports.uuid = uuid;
-module.exports.ISSUER_CATEGORIES = ISSUER_CATEGORIES;
+// Same exports as `import`, in the usual CommonJS shape. When every export is one function or object
+// (a default plus a named alias, or a single named export), require(x) is that value, so require(x)(...)
+// works, and it carries .default and every exported name. Anything else is the module object
+// ({ default, ...named }).
+const esm = require("./index.mjs");
+const keys = Object.keys(esm).filter((key) => key !== "__esModule");
+const values = new Set(keys.map((key) => esm[key]));
+let entry = esm;
+if (values.size === 1) {
+	const value = esm[keys[0]];
+	if (value !== null && (typeof value === "function" || typeof value === "object")) {
+		for (const key of new Set(["default", ...keys])) {
+			if (!(key in value)) value[key] = value;
+		}
+		entry = value;
+	}
+}
+module.exports = entry;

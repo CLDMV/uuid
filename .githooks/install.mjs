@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 /**
+ *
+ *	@Project: @cldmv/uuid
+ *	@Filename: .githooks/install.mjs
+ *	@Date: 2026-11-07T01:32:44+00:00 (1794015164)
+ *	@Author: Nate Corcoran <CLDMV>
+ *	@Email: <Shinrai@users.noreply.github.com>
+ *	-----
+ *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
+ *	@Last modified time: 2026-11-28T09:53:37-08:00 (1795888417)
+ *	-----
+ *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
+ *
+ */
+
+/**
  * @fileoverview Installs the committed pre-commit hook into `.git/hooks/pre-commit`.
  *
  * Wire it into package.json so it runs on `npm install`. Use the guarded form

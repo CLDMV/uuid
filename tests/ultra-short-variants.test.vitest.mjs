@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /tests/ultra-short-variants.test.vitest.mjs
+ *	@Filename: tests/ultra-short-variants.test.vitest.mjs
  *	@Date: 2025-12-19T20:14:21-08:00 (1766204061)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-07T21:23:43-08:00 (1794115423)
+ *	@Last modified time: 2026-11-28T09:53:49-08:00 (1795888429)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

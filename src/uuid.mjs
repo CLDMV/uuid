@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /src/uuid.mjs
+ *	@Filename: src/uuid.mjs
  *	@Date: 2025-12-15T20:33:49-08:00 (1765859629)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-21T12:52:13-08:00 (1795294333)
+ *	@Last modified time: 2026-11-28T09:53:47-08:00 (1795888427)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -671,11 +671,10 @@ class UUID {
 	 * @returns {Promise<import("./lib/issuer-registry.mjs").IssuerRegistry>} Shared registry instance
 	 */
 	static async getRegistry() {
-		if (!UUID._registryInstance) {
-			const { IssuerRegistry } = await import("./lib/issuer-registry.mjs");
-			UUID._registryInstance = new IssuerRegistry();
-		}
-		return UUID._registryInstance;
+		// One promise for every caller, so concurrent first calls share one instance. It lives in
+		// module scope rather than on the class, so it can't be read or replaced from outside.
+		registryInstance ??= import("./lib/issuer-registry.mjs").then(({ IssuerRegistry }) => new IssuerRegistry());
+		return registryInstance;
 	}
 
 	/**
@@ -705,7 +704,7 @@ class UUID {
 	/**
 	 * Get issuer information by ID
 	 * @param {number} issuerID - Issuer ID to lookup
-	 * @returns {Promise<object|null>} Issuer information or null
+	 * @returns {Promise<Readonly<object>|null>} Frozen copy of the issuer information, or null
 	 */
 	static async getIssuerInfo(issuerID) {
 		const registry = await UUID.getRegistry();
@@ -951,6 +950,12 @@ class UUID {
 		return UUID.version(uuid);
 	}
 }
+
+/**
+ * The shared issuer registry, created on the first {@link UUID.getRegistry} call.
+ * @type {Promise<import("./lib/issuer-registry.mjs").IssuerRegistry>|undefined}
+ */
+let registryInstance;
 
 // RFC UUID constants
 UUID.NIL = rfcUuids.NIL;

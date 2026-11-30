@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /scripts/demo-custom-uuids.mjs
+ *	@Filename: scripts/demo-custom-uuids.mjs
  *	@Date: 2025-12-19T19:38:49-08:00 (1766201929)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-02T21:25:20-08:00 (1793683520)
+ *	@Last modified time: 2026-11-28T09:53:45-08:00 (1795888425)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

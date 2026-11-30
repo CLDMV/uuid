@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /.configs/vitest.ci.config.mjs
+ *	@Filename: .configs/vitest.ci.config.mjs
  *	@Date: 2026-02-25T17:34:15-08:00 (1772069655)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T12:13:39-08:00 (1793564019)
+ *	@Last modified time: 2026-11-28T09:53:37-08:00 (1795888417)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -46,11 +46,7 @@ export default (env) => {
 				// Real source only. src/index.cjs (the CJS entry wrapper) is exercised by
 				// tests/cjs/entry.test.cjs under node --test, which Vitest doesn't measure.
 				include: ["src/**/*.mjs"],
-				exclude: [
-					"src/data/**", // static JSON data, no executable logic
-					"scripts/**",
-					"tools/**"
-				],
+				exclude: ["scripts/**", "tools/**"],
 				reporter: ["text", "html", "json-summary"],
 				reportsDirectory: "coverage"
 			}

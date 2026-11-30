@@ -1,4 +1,19 @@
 /**
+ *
+ *	@Project: @cldmv/uuid
+ *	@Filename: types/src/uuid.d.mts
+ *	@Date: 2025-12-15T20:33:49-08:00 (1765859629)
+ *	@Author: Nate Corcoran <CLDMV>
+ *	@Email: <Shinrai@users.noreply.github.com>
+ *	-----
+ *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
+ *	@Last modified time: 2026-11-28T09:53:51-08:00 (1795888431)
+ *	-----
+ *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
+ *
+ */
+
+/**
  * The byte container toBuffer() returns: a Buffer in Node, a plain Uint8Array elsewhere.
  * `#bytes-type` (package.json `imports`) resolves to a Buffer alias under the `node`
  * condition and to a Uint8Array alias otherwise.
@@ -285,9 +300,9 @@ export class UUID {
     /**
      * Get issuer information by ID
      * @param {number} issuerID - Issuer ID to lookup
-     * @returns {Promise<object|null>} Issuer information or null
+     * @returns {Promise<Readonly<object>|null>} Frozen copy of the issuer information, or null
      */
-    static getIssuerInfo(issuerID: number): Promise<object | null>;
+    static getIssuerInfo(issuerID: number): Promise<Readonly<object> | null>;
     /**
      * Normalize a validation input to its 16 bytes.
      * Strings and UUID instances are converted; anything else is passed through

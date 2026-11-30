@@ -1,6 +1,6 @@
 {
 	"name": "@cldmv/uuid",
-	"version": "2.1.0",
+	"version": "3.0.0",
 	"description": "Extended RFC 4122 and RFC 9562 UUID implementation with custom variant structures, issuer-based identification, and timestamp variants",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.mjs",
@@ -15,14 +15,6 @@
 			"types": "./types/src/index.d.mts",
 			"import": "./dist/index.mjs",
 			"require": "./dist/index.cjs"
-		},
-		"./main": {
-			"uuid-dev": {
-				"types": "./types/src/index.d.mts",
-				"import": "./src/main.mjs"
-			},
-			"types": "./types/src/index.d.mts",
-			"import": "./dist/main.mjs"
 		},
 		"./rng": {
 			"uuid-dev": {
@@ -91,7 +83,7 @@
 		}
 	},
 	"scripts": {
-		"build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsup",
+		"build": "node scripts/build.mjs",
 		"build:ci": "npm run lint && npm run format:check && npm run types:build && npm run build",
 		"prepack": "npm run build",
 		"demo": "node scripts/demo-custom-uuids.mjs",
@@ -163,19 +155,16 @@
 		"README.md",
 		"LICENSE"
 	],
-	"sideEffects": [
-		"./src/main.mjs",
-		"./dist/main.mjs"
-	],
+	"sideEffects": false,
 	"devDependencies": {
-		"@cldmv/configs": "^1.4.0",
-		"@cldmv/fix-headers": "^2.2.4",
-		"@cldmv/vitest-runner": "^1.5.6",
+		"@cldmv/configs": "^1.5.1",
+		"@cldmv/fix-headers": "^2.6.2",
+		"@cldmv/vitest-runner": "^1.11.5",
 		"@types/node": "^26.6.6",
 		"@vitest/coverage-v8": "^5.0.5",
+		"esbuild": "^0.28.2",
 		"eslint": "^10.14.0",
 		"prettier": "^3.9.10",
-		"tsup": "^9.0.0",
 		"typescript": "^6.0.3",
 		"vitest": "^5.0.5"
 	},

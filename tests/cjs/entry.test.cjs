@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /tests/cjs/entry.test.cjs
+ *	@Filename: tests/cjs/entry.test.cjs
  *	@Date: 2026-10-03T10:18:01-07:00 (1791047881)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T16:27:19-08:00 (1793579239)
+ *	@Last modified time: 2026-11-28T09:53:48-08:00 (1795888428)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -30,25 +30,32 @@ const path = require("node:path");
 const repoRoot = path.resolve(__dirname, "../..");
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-const CJS_KEYS = ["ISSUER_CATEGORIES", "UUID", "uuid"];
 const ESM_KEYS = ["ISSUER_CATEGORIES", "UUID", "default", "uuid"];
+const REMOVED_STATICS = ["DNS", "MAX", "NIL", "OID", "URL", "X500"];
 
 /**
- * Checks that a CJS entry keeps the historical shape: the UUID class itself as
- * module.exports, with UUID, uuid and ISSUER_CATEGORIES as properties, all the same
- * objects as the ESM entry's.
- * @param {Function} required - What require() returned.
+ * Checks the CJS entry shape: require() returns the module object (the ESM entry exports two
+ * distinct values, so the generic shim does not collapse it to one), with the same objects as
+ * the ESM entry's. The UUID statics are reached through UUID, not at the top level.
+ * @param {object} required - What require() returned.
  * @param {object} esm - The ESM namespace of the sibling index.mjs.
  */
 function assertSameShape(required, esm) {
-	assert.equal(typeof required, "function");
+	assert.equal(typeof required, "object");
 	assert.deepEqual(Object.keys(esm).sort(), ESM_KEYS);
-	assert.equal(required, esm.default);
-	for (const key of CJS_KEYS) {
-		assert.ok(Object.hasOwn(required, key), key);
-		assert.equal(required[key], esm[key], key);
+	assert.equal(required.UUID, esm.UUID);
+	assert.equal(required.uuid, esm.UUID);
+	assert.equal(required.default, esm.UUID);
+	assert.equal(required.ISSUER_CATEGORIES, esm.ISSUER_CATEGORIES);
+	assert.ok(required.ISSUER_CATEGORIES);
+	for (const key of REMOVED_STATICS) {
+		assert.ok(!Object.hasOwn(required, key), `${key} must not be a top-level key`);
+		assert.ok(key in required.UUID, `UUID.${key}`);
 	}
-	assert.match(String(required.v4()), UUID_PATTERN);
+	assert.match(String(required.UUID.v4()), UUID_PATTERN);
+	// Two distinct values: the shim must hand back the module object untouched, not decorate one export.
+	assert.ok(!Object.hasOwn(required.UUID, "default"), "UUID must not gain a .default property");
+	assert.ok(!Object.hasOwn(required.UUID, "ISSUER_CATEGORIES"), "UUID must not gain an ISSUER_CATEGORIES property");
 }
 
 /**
@@ -66,10 +73,11 @@ function runModule(nodeArgs, code) {
 	});
 }
 
-test("dist: require() returns the same UUID object as import", async () => {
-	const UUID = require("../../dist/index.cjs");
+test("dist: require() returns the module object with the same exports as import", async () => {
+	const required = require("../../dist/index.cjs");
+	const { UUID } = required;
 	const esm = await import("../../dist/index.mjs");
-	assertSameShape(UUID, esm);
+	assertSameShape(required, esm);
 	assert.equal(UUID.name, "UUID");
 	assert.match(String(UUID.TB()), UUID_PATTERN);
 	assert.equal((await UUID.getIssuerInfo(2)).category, "Category A");
@@ -119,35 +127,40 @@ test("without the condition the package resolves to dist/", () => {
 	assert.ok(rng.endsWith("/dist/lib/rng.mjs"), rng);
 });
 
-test("dist/index.mjs keeps the rng/bytes/hash subpaths external and inlines the issuer data", () => {
-	const bundle = fs.readFileSync(path.join(repoRoot, "dist/index.mjs"), "utf8");
-	// Kept as package imports, so a browser bundler still picks the "browser" variants.
-	for (const subpath of ["rng", "bytes", "hash"]) assert.match(bundle, new RegExp(`["']@cldmv/uuid/${subpath}["']`), subpath);
-	assert.doesNotMatch(bundle, /issuers\.json/);
-	assert.match(bundle, /Example Corp/);
-	for (const file of ["rng", "rng-browser", "bytes", "bytes-browser", "hash", "hash-browser"]) {
-		assert.ok(fs.existsSync(path.join(repoRoot, "dist/lib", `${file}.mjs`)), `dist/lib/${file}.mjs is missing`);
-	}
-});
-
-test("dist/main.mjs re-exports dist/index.mjs instead of carrying a second bundle", () => {
-	const alias = fs.readFileSync(path.join(repoRoot, "dist/main.mjs"), "utf8");
-	assert.match(alias, /from\s*["']\.\/index\.mjs["']/);
-	assert.doesNotMatch(alias, /class \w+\{static\{/);
-	assert.ok(alias.length < 1024, `dist/main.mjs is ${alias.length} bytes`);
-});
-
-test("the deprecated ./main alias warns once and exports the root's objects (dist)", () => {
-	// dist/ is loaded by path, so no condition is needed.
-	const ok = runModule(
-		[],
-		`const a = await import("./dist/main.mjs"); await import("./dist/main.mjs");
-		const root = await import("./dist/index.mjs");
-		if (a.UUID !== root.UUID || a.default !== root.default || a.uuid !== root.uuid || a.ISSUER_CATEGORIES !== root.ISSUER_CATEGORIES) process.exit(2);
-		console.log(JSON.stringify(Object.keys(a).sort()));`
+test("dist/ mirrors src/ one file per module and keeps the rng/bytes/hash subpaths as package imports", () => {
+	const src = path.join(repoRoot, "src");
+	const dist = path.join(repoRoot, "dist");
+	const modules = fs
+		.readdirSync(src, { recursive: true })
+		.map(String)
+		.filter((file) => file.endsWith(".mjs"));
+	for (const file of modules) assert.ok(fs.existsSync(path.join(dist, file)), `dist/${file} is missing`);
+	const built = fs
+		.readdirSync(dist, { recursive: true })
+		.map(String)
+		.filter((file) => file.endsWith(".mjs"));
+	assert.deepEqual(built.sort(), modules.sort());
+	const read = (file) => fs.readFileSync(path.join(dist, file), "utf8");
+	// Nothing is bundled: the entry only re-exports ./uuid.mjs, and only uuid.mjs defines the UUID
+	// class (keepNames writes its name as a `,"UUID")` call next to the class).
+	assert.match(read("index.mjs"), /from\s*["']\.\/uuid\.mjs["']/);
+	assert.deepEqual(
+		built.filter((file) => /,"UUID"\)/.test(read(file))),
+		["uuid.mjs"]
 	);
-	assert.equal(ok.status, 0, ok.stderr);
-	assert.deepEqual(JSON.parse(ok.stdout), ESM_KEYS);
-	assert.equal(ok.stderr.match(/CLDMV_UUID_MAIN/g)?.length, 1, ok.stderr);
-	assert.match(ok.stderr, /DeprecationWarning: "@cldmv\/uuid\/main" is deprecated; import "@cldmv\/uuid" instead\./);
+	// Kept as package imports, so a browser bundler still picks the "browser" variants.
+	const uuid = read("uuid.mjs");
+	for (const subpath of ["rng", "bytes"]) assert.match(uuid, new RegExp(`["']@cldmv/uuid/${subpath}["']`), subpath);
+	assert.match(read("lib/versions/rfc/v35.mjs"), /["']@cldmv\/uuid\/hash["']/);
+	// The issuer data is inlined in the registry, not imported from a JSON file.
+	assert.doesNotMatch(read("lib/issuer-registry.mjs"), /issuers\.json/);
+	assert.match(read("lib/issuer-registry.mjs"), /Example Corp/);
+	assert.equal(read("index.cjs"), fs.readFileSync(path.join(src, "index.cjs"), "utf8"));
+});
+
+test("the ./main alias is gone", () => {
+	assert.ok(!fs.existsSync(path.join(repoRoot, "dist/main.mjs")), "dist/main.mjs should not be built");
+	const res = runModule([], `await import("@cldmv/uuid/main");`);
+	assert.notEqual(res.status, 0);
+	assert.match(res.stderr, /ERR_PACKAGE_PATH_NOT_EXPORTED/);
 });

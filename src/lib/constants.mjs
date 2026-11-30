@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: /src/lib/constants.mjs
+ *	@Filename: src/lib/constants.mjs
  *	@Date: 2025-12-15T20:33:49-08:00 (1765859629)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-02T21:25:21-08:00 (1793683521)
+ *	@Last modified time: 2026-11-28T09:53:46-08:00 (1795888426)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -129,7 +129,7 @@ export const ISSUER_ID_MASK = 0x3ff;
  * Defines the ranges and purposes of issuer IDs
  * @constant {Object}
  */
-export const ISSUER_CATEGORIES = {
+export const ISSUER_CATEGORIES = Object.freeze({
 	UNASSIGNED: 0,
 	DRAFTER_RESERVED: 1,
 	CATEGORY_A_START: 2,
@@ -139,7 +139,7 @@ export const ISSUER_CATEGORIES = {
 	SPEC_ORIGINATOR: 404,
 	RFC_EXPANSION_START: 512,
 	RFC_EXPANSION_END: 1023
-};
+});
 
 /**
  * Name of the category an issuer ID belongs to (spec section 10).
