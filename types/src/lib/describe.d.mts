@@ -1,4 +1,19 @@
 /**
+ *
+ *	@Project: @cldmv/uuid
+ *	@Filename: types/src/lib/describe.d.mts
+ *	@Date: 2026-11-25T08:49:44+00:00 (1795596584)
+ *	@Author: Nate Corcoran <CLDMV>
+ *	@Email: <Shinrai@users.noreply.github.com>
+ *	-----
+ *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
+ *	@Last modified time: 2026-12-04T20:33:13-08:00 (1796445193)
+ *	-----
+ *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
+ *
+ */
+
+/**
  * The variant bits and family of a UUID. The RFC 9562 Nil (all zeros) and Max (all
  * ones) ids belong to the RFC family even though their variant bits read 000 and 111.
  * @param {Uint8Array} bytes - 16 UUID bytes
