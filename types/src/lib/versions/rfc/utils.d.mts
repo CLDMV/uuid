@@ -1,4 +1,19 @@
 /**
+ *
+ *	@Project: @cldmv/uuid
+ *	@Filename: types/src/lib/versions/rfc/utils.d.mts
+ *	@Date: 2025-12-30T17:00:08-08:00 (1767142808)
+ *	@Author: Nate Corcoran <CLDMV>
+ *	@Email: <Shinrai@users.noreply.github.com>
+ *	-----
+ *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
+ *	@Last modified time: 2026-12-04T20:33:13-08:00 (1796445193)
+ *	-----
+ *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
+ *
+ */
+
+/**
  * Convert UUID string to array of bytes
  * @param {string} uuid - UUID string with or without dashes
  * @returns {Uint8Array} 16-byte array

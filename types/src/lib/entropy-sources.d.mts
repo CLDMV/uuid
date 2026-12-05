@@ -1,4 +1,19 @@
 /**
+ *
+ *	@Project: @cldmv/uuid
+ *	@Filename: types/src/lib/entropy-sources.d.mts
+ *	@Date: 2025-12-15T20:33:49-08:00 (1765859629)
+ *	@Author: Nate Corcoran <CLDMV>
+ *	@Email: <Shinrai@users.noreply.github.com>
+ *	-----
+ *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
+ *	@Last modified time: 2026-12-04T20:33:13-08:00 (1796445193)
+ *	-----
+ *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
+ *
+ */
+
+/**
  * Entropy source and validation utilities
  */
 export class EntropySource {
