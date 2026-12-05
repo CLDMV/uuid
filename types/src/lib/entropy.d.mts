@@ -1,19 +1,4 @@
 /**
- *
- *	@Project: @cldmv/uuid
- *	@Filename: types/src/lib/entropy.d.mts
- *	@Date: 2026-11-10T05:27:56+00:00 (1794288476)
- *	@Author: Nate Corcoran <CLDMV>
- *	@Email: <Shinrai@users.noreply.github.com>
- *	-----
- *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-28T09:53:50-08:00 (1795888430)
- *	-----
- *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
- *
- */
-
-/**
  * Build the `entropy` argument for `UUID.TA()` / `UUID.TB()`.
  *
  * Two calls in one module instance on the same tick never return the same bytes, with or

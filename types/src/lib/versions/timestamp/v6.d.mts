@@ -1,19 +1,4 @@
 /**
- *
- *	@Project: @cldmv/uuid
- *	@Filename: types/src/lib/versions/timestamp/v6.d.mts
- *	@Date: 2026-11-22T02:47:43+00:00 (1795315663)
- *	@Author: Nate Corcoran <CLDMV>
- *	@Email: <Shinrai@users.noreply.github.com>
- *	-----
- *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-28T09:53:51-08:00 (1795888431)
- *	-----
- *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
- *
- */
-
-/**
  * Create a Timestamp Variant v6 UUID (milliseconds precision)
  * @param {number|bigint|string|Date|null} timestamp - Timestamp value (optional, defaults to current time in milliseconds)
  * @param {Buffer|null} entropy - Optional entropy for bits 79-127
