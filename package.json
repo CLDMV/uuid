@@ -1,6 +1,6 @@
 {
 	"name": "@cldmv/uuid",
-	"version": "3.0.0",
+	"version": "3.0.1",
 	"description": "Extended RFC 4122 and RFC 9562 UUID implementation with custom variant structures, issuer-based identification, and timestamp variants",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.mjs",
@@ -157,16 +157,16 @@
 	],
 	"sideEffects": false,
 	"devDependencies": {
-		"@cldmv/configs": "^1.5.1",
-		"@cldmv/fix-headers": "^2.6.2",
-		"@cldmv/vitest-runner": "^1.11.5",
+		"@cldmv/configs": "^1.6.0",
+		"@cldmv/fix-headers": "^2.6.3",
+		"@cldmv/vitest-runner": "^1.11.6",
 		"@types/node": "^26.6.6",
-		"@vitest/coverage-v8": "^5.0.5",
+		"@vitest/coverage-v8": "^5.1.2",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.14.0",
 		"prettier": "^3.9.10",
 		"typescript": "^6.0.3",
-		"vitest": "^5.0.5"
+		"vitest": "^5.1.2"
 	},
 	"overrides": {
 		"katex": ">=0.19.1 <1.0.0",
