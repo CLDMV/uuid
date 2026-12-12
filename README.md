@@ -16,7 +16,7 @@ The custom variants (`TA`, `TB`, `IA`) live in the variant `111` namespace, so t
 
 ### Latest: v3.0.1 (December 2026)
 
-- **Toolchain bump, no change for consumers**: `@cldmv/configs` 1.7.0, `@cldmv/fix-headers` 2.6.4, `@cldmv/vitest-runner` 2.0.2 and `vitest` 5.1.2. Nothing under `src/` changed, so the published code is the same as v3.0.0 ([#155](https://github.com/CLDMV/uuid/pull/155), [#157](https://github.com/CLDMV/uuid/pull/157), [#161](https://github.com/CLDMV/uuid/pull/161)).
+- **Toolchain bump, no change for consumers**: `@cldmv/configs` 1.7.0, `@cldmv/fix-headers` 2.6.4, `@cldmv/vitest-runner` 2.1.0 and `vitest` 5.1.2. Nothing under `src/` changed, so the published code is the same as v3.0.0 ([#155](https://github.com/CLDMV/uuid/pull/155), [#157](https://github.com/CLDMV/uuid/pull/157), [#161](https://github.com/CLDMV/uuid/pull/161), [#165](https://github.com/CLDMV/uuid/pull/165)).
 - [View full v3.0.1 Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v3/v3.0.1.md)
 
 ### Recent Releases
