@@ -1,7 +1,7 @@
 /**
  *
  *	@Project: @cldmv/uuid
- *	@Filename: types/src/lib/bytes.d.mts
+ *	@Filename: src/lib/bytes.mjs
  *	@Date: 2026-08-17T00:00:00-08:00 (1786953600)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
@@ -12,7 +12,6 @@
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
-
 /**
  * Node hex/byte helpers (selected via the "browser" export condition on ./bytes).
  * Backed by Node's native Buffer for speed; accepts either a Buffer or a plain
