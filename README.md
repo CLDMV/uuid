@@ -14,17 +14,17 @@ The custom variants (`TA`, `TB`, `IA`) live in the variant `111` namespace, so t
 
 ## ✨ What's New
 
-### Latest: v3.0.1 (December 2026)
+### Latest: v3.0.2 (December 2026)
 
-- **Toolchain bump, no change for consumers**: `@cldmv/configs` 1.7.0, `@cldmv/fix-headers` 2.6.4, `@cldmv/vitest-runner` 2.1.0 and `vitest` 5.1.2. Nothing under `src/` changed, so the published code is the same as v3.0.0 ([#155](https://github.com/CLDMV/uuid/pull/155), [#157](https://github.com/CLDMV/uuid/pull/157), [#161](https://github.com/CLDMV/uuid/pull/161), [#165](https://github.com/CLDMV/uuid/pull/165)).
-- [View full v3.0.1 Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v3/v3.0.1.md)
+- **Test runner bump, no change for consumers**: `@cldmv/vitest-runner` moves to 2.2.1, which makes `flatted` one of the runner's own dependencies so coverage merging no longer depends on another package hoisting it. Nothing under `src/` changed, so the published code is the same as v3.0.1 ([#167](https://github.com/CLDMV/uuid/pull/167)).
+- [View full v3.0.2 Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v3/v3.0.2.md)
 
 ### Recent Releases
 
+- **v3.0.1** (December 2026): toolchain bump (`@cldmv/configs`, `@cldmv/fix-headers`, `@cldmv/vitest-runner` 2.1.0, `vitest` 5.1.2) with nothing under `src/` changed ([#155](https://github.com/CLDMV/uuid/pull/155), [#157](https://github.com/CLDMV/uuid/pull/157), [#161](https://github.com/CLDMV/uuid/pull/161), [#165](https://github.com/CLDMV/uuid/pull/165)) ([Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v3/v3.0.1.md))
 - **v3.0.0** (November 2026): `require("@cldmv/uuid")` returns the module object (breaking), `@cldmv/uuid/main` is removed (breaking), the issuer registry is private, and `dist/` is built one file per module ([#141](https://github.com/CLDMV/uuid/pull/141), [#154](https://github.com/CLDMV/uuid/pull/154), [#148](https://github.com/CLDMV/uuid/pull/148), [#152](https://github.com/CLDMV/uuid/pull/152)) ([Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v3/v3.0.0.md))
 - **v2.1.0** (November 2026): `@cldmv/uuid/entropy` publishes the `EntropySource` helpers and `@cldmv/uuid/hash` gains `sha256` ([#136](https://github.com/CLDMV/uuid/pull/136), resolves [#135](https://github.com/CLDMV/uuid/issues/135)) ([Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v2/v2.1.0.md))
 - **v2.0.1** (November 2026): one set of detail fields for every UUID, RFC or custom (`null` where a field doesn't apply), `validate()` takes strings, and `UUID.v1()` / `UUID.v6()` write the right time ([#120](https://github.com/CLDMV/uuid/pull/120), fixes [#119](https://github.com/CLDMV/uuid/issues/119), [#123](https://github.com/CLDMV/uuid/issues/123) and [#124](https://github.com/CLDMV/uuid/issues/124)) ([Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v2/v2.0.1.md))
-- **v2.0.0** (November 2026): full-range timestamps; `TA()` / `TB()` mint versions 5 and 6, whose byte order follows time, plus `UUID.compare()` and `UUID.migrate()` to versions 5/6. Breaking: the `getTimestamp()` type and byte order against stored 3/4 ids ([#117](https://github.com/CLDMV/uuid/pull/117), fixes [#100](https://github.com/CLDMV/uuid/issues/100)) ([Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v2/v2.0.0.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/uuid/tree/master/docs/changelog/) folder.**
 
