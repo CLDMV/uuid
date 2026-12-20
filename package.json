@@ -157,8 +157,8 @@
 	],
 	"sideEffects": false,
 	"devDependencies": {
-		"@cldmv/configs": "^1.7.1",
-		"@cldmv/fix-headers": "^2.6.4",
+		"@cldmv/configs": "^1.8.0",
+		"@cldmv/fix-headers": "^2.7.1",
 		"@cldmv/vitest-runner": "^2.2.2",
 		"@types/node": "^26.6.6",
 		"@vitest/coverage-v8": "^5.1.2",
