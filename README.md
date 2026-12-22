@@ -16,7 +16,7 @@ The custom variants (`TA`, `TB`, `IA`) live in the variant `111` namespace, so t
 
 ### Latest: v3.0.2 (December 2026)
 
-- **Test runner bump, no change for consumers**: `@cldmv/vitest-runner` moves to 2.2.3, which makes `flatted` one of the runner's own dependencies and passes a `--config` through to the coverage merge. Nothing under `src/` changed, so the published code is the same as v3.0.1 ([#167](https://github.com/CLDMV/uuid/pull/167), [#170](https://github.com/CLDMV/uuid/pull/170), [#175](https://github.com/CLDMV/uuid/pull/175)).
+- **Test runner bump, no change for consumers**: `@cldmv/vitest-runner` moves to 2.2.4, which makes `flatted` one of the runner's own dependencies and passes a `--config` through to the coverage merge. `@cldmv/fix-headers` 2.9.0 and `@cldmv/configs` 1.8.1 come along too. Nothing under `src/` changed, so the published code is the same as v3.0.1 ([#167](https://github.com/CLDMV/uuid/pull/167), [#170](https://github.com/CLDMV/uuid/pull/170), [#175](https://github.com/CLDMV/uuid/pull/175), [#178](https://github.com/CLDMV/uuid/pull/178), [#180](https://github.com/CLDMV/uuid/pull/180)).
 - [View full v3.0.2 Changelog](https://github.com/CLDMV/uuid/blob/master/docs/changelog/v3/v3.0.2.md)
 
 ### Recent Releases
